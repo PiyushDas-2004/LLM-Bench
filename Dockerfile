@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # ---- build stage: produce a wheel and install it into an isolated venv ----
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /src
 COPY pyproject.toml README.md LICENSE ./
@@ -16,7 +16,7 @@ RUN --mount=type=secret,id=ca,required=false \
  && /opt/venv/bin/pip uninstall -y build
 
 # ---- runtime stage: slim image, non-root user, no build tooling ----
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 LABEL org.opencontainers.image.title="llmbench" \
       org.opencontainers.image.description="Evaluation, benchmarking and regression testing for LLM and RAG systems" \
       org.opencontainers.image.source="https://github.com/PiyushDas-2004/LLM-Bench" \
